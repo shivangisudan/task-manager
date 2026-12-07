@@ -106,6 +106,24 @@ public class TestRunner {
             eq("NOT_FOUND", err.get("code"));
         });
 
+        test("update can set, change and clear recurrence", () -> {
+            setup();
+            TaskRequest create = req("Water plants", "balcony pots", "false", null, null);
+            create.setRecurrence("every week");
+            int id = (Integer) body(api.createTask(create)).get("id");
+            eq("every week", body(api.getTask(id)).get("recurrence"));
+
+            TaskRequest change = req(null, null, null, null, null);
+            change.setRecurrence("every 2 weeks");
+            eq("every 2 weeks", body(api.updateTask(id, change)).get("recurrence"));
+
+            eq("every 2 weeks", body(api.updateTask(id, req(null, null, null, "2026-12-25", null))).get("recurrence"));
+
+            TaskRequest clear = req(null, null, null, null, null);
+            clear.setRecurrence("  ");
+            eq(null, body(api.updateTask(id, clear)).get("recurrence"));
+        });
+
         test("unknown ids are 404 in the error shape", () -> {
             setup();
             eq(404, api.getTask(42).getStatusCode());

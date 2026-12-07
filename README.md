@@ -66,7 +66,7 @@ src/
   api/         TaskApi, ApiResponse, ErrorResponseFactory
   app/         Main
 test/
-  tests/       TestRunner (18 offline tests)
+  tests/       TestRunner (19 offline tests)
 ```
 
 ## TaskApi operations
@@ -200,7 +200,7 @@ malformed line is easy to reject. Both prompts fix the output shape so the
 
 ## Testing
 
-`tests.TestRunner` runs 18 offline tests and prints PASS/FAIL; it exits
+`tests.TestRunner` runs 19 offline tests and prints PASS/FAIL; it exits
 non-zero on failure. No key or network needed: LLM paths use `FakeLlmClient`
 (fixed replies, counts its calls) and `FaultyLlmClient` (bad output or
 throws), plugged in through the same interfaces.

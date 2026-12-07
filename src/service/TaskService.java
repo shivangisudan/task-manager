@@ -139,13 +139,17 @@ public class TaskService {
             if (p == null) issues.add(new ApiException.FieldIssue("priority", "must be LOW, MEDIUM or HIGH"));
             else newPriority = p;
         }
+        String newRecurrence = existing.getRecurrence();
+        if (request.getRecurrence() != null) {
+            newRecurrence = request.getRecurrence().isBlank() ? null : request.getRecurrence().trim();
+        }
         if (!issues.isEmpty()) {
             throw new ValidationException(issues);
         }
 
         Task updated = new Task.Builder(existing.getId(), newTitle, newDescription, newCompleted)
                 .dueDate(newDueDate).priority(newPriority).parentId(existing.getParentId())
-                .recurrence(existing.getRecurrence()).createdAt(existing.getCreatedAt())
+                .recurrence(newRecurrence).createdAt(existing.getCreatedAt())
                 .updatedAt(java.time.LocalDateTime.now())
                 .build();
         repository.save(updated);
